@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_form_pos_config_fel" model="ir.ui.view">
+        <field name="name">pos.config.fel</field>
+        <field name="model">pos.config</field>
+        <field name="inherit_id" ref="point_of_sale.pos_config_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='restaurant_on_create']" position="after">
+            <separator string="AdditionalIssueDocInfo" />
+                <setting id="fel_pos_config">
+                    <div class="col-lg-4 o_light_label">
+                        <label string="Logo" for="receipt_logo"/>
+                    </div>
+                    <div class="col-lg-8">
+                        <field name="receipt_logo" widget="image"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

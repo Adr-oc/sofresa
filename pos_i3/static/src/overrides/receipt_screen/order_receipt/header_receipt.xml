@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_i3.ReceiptHeader" t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+    
+        <xpath expr="//img[@class='pos-receipt-logo']" position="replace">
+            <t t-if="props.data.config and props.data.config.receipt_logo">
+                <img t-attf-src="/web/image?model=pos.config&amp;id={{props.data.config.id}}&amp;field=receipt_logo" alt="Logo" class="pos-receipt-logo"/>
+            </t>
+            <t t-else="">
+                <img t-attf-src="/web/image?model=res.company&amp;id={{props.data.company.id}}&amp;field=logo" alt="Logo" class="pos-receipt-logo"/>
+            </t>
+        </xpath>
+
+        <!-- Agregar dirección de la empresa después del logo -->
+        <xpath expr="//*[@class='cashier']" position="before">
+            <div class="company-address" style="margin-top: 10px; text-align: center; font-size: 12px;">
+
+                <t t-esc="props.data.street"/>
+                <br/>            
+                <t t-esc="props.data.street2"/>
+                <br/>            
+                <t t-esc="props.data.city"/>
+                <br/>            
+                <t t-esc="props.data.state_id"/>
+ 
+
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_i3.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'pos-receipt')]" position="attributes">
+            <attribute name="style">font-weight: bold; font-size: 20px; text-transform: uppercase;</attribute>
+        </xpath>
+
+        <xpath expr="//div[contains(@class, 'before-footer')]" position="replace">
+            <div class="before-footer">
+                <t t-if="props.data.fel.firma_fel">
+                    <div style="margin-top: 10px;">
+                        <div>Documento Tributario Electrónico FEL</div>
+                        <div>Nombre Fiscal: <t t-if="props.data.fel.nombre_fiscal" t-esc='props.data.fel.nombre_fiscal' /><t t-else="">C/F</t></div>
+                        <div>NIT: <t t-if="props.data.fel.nit" t-esc='props.data.fel.nit' /><t t-else="">C/F</t></div>
+                        <div>Factura Electrónica</div>
+                        <div>Serie: <t t-esc="props.data.fel.serie_fel || ''"/></div>
+                        <div>Número: <t t-esc="props.data.fel.documento_fel || ''"/></div>
+                        <div>Autorización: <t t-esc="props.data.fel.firma_fel || ''"/></div>
+                        <div>Fecha Certificación: <t t-esc="props.data.fel.date_fel"/></div>
+                    </div>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>
